@@ -14,60 +14,52 @@
  * limitations under the License.
  */
 
-#include <aidl/android/hardware/power/BnPower.h>
+#include <OplusTouchConstants.h>
+#include <aidl/android/hardware/power/Mode.h>
 #include <aidl/vendor/oplus/hardware/touch/IOplusTouch.h>
-#include <android-base/file.h>
 #include <android-base/logging.h>
-#include <linux/input.h>
 #include <android/binder_manager.h>
 
-namespace aidl {
-namespace google {
-namespace hardware {
-namespace power {
-namespace impl {
-namespace pixel {
+#include <string>
 
-#define DOBULE_TAP_INDEP_ENABLED 1 << 1
-#define DOBULE_TAP_INDEP_DISABLED 1 << 16 
+namespace aidl::google::hardware::power::impl::pixel {
 
 using ::aidl::android::hardware::power::Mode;
-
 using ::aidl::vendor::oplus::hardware::touch::IOplusTouch;
-std::shared_ptr<IOplusTouch> mTouchService;
 
-bool isDeviceSpecificModeSupported(Mode type, bool* _aidl_return) {
-    switch (type) {
-        case Mode::DOUBLE_TAP_TO_WAKE:
-            *_aidl_return = true;
-            return true;
-        default:
-            return false;
+bool isDeviceSpecificModeSupported(Mode type, bool* supported) {
+    if (type != Mode::DOUBLE_TAP_TO_WAKE) {
+        return false;
     }
+    *supported = true;
+    return true;
 }
 
 bool setDeviceSpecificMode(Mode type, bool enabled) {
-    switch (type) {
-        case Mode::DOUBLE_TAP_TO_WAKE: {
-            const std::string instance = std::string() + IOplusTouch::descriptor + "/default";
-            mTouchService = IOplusTouch::fromBinder(
-                ndk::SpAIBinder(AServiceManager_waitForService(instance.c_str())));
-            LOG(INFO) << "Power mode: " << toString(type) << " isDoubleTapEnabled: " << enabled;
-
-            int result = 0;
-            mTouchService->touchWriteNodeFile(0, 1, enabled ? "1" : "0", &result);
-            mTouchService->touchWriteNodeFile(0, 21, std::to_string(enabled ? DOBULE_TAP_INDEP_ENABLED : DOBULE_TAP_INDEP_DISABLED), &result);
-            LOG(DEBUG) << "Power-Touch write double_tap_enable_indep result: " << result;
-            return true;
-        }
-        default:
-            return false;
+    if (type != Mode::DOUBLE_TAP_TO_WAKE) {
+        return false;
     }
+
+    const std::string instance = std::string(IOplusTouch::descriptor) + "/default";
+    auto touch = IOplusTouch::fromBinder(
+            ndk::SpAIBinder(AServiceManager_checkService(instance.c_str())));
+    if (!touch) {
+        LOG(WARNING) << "OPlus touch service unavailable for double tap to wake";
+        return false;
+    }
+
+    // The v2 driver updates only DOU_TAP under its lock. Writing the entire
+    // double_tap_enable_indep mask here would race the gesture HAL.
+    int32_t result = -1;
+    const auto status = touch->touchWriteNodeFile(OplusTouchConstants::DEFAULT_TP_IC_ID,
+                                                 OplusTouchConstants::DOUBLE_TAP_ENABLE_NODE,
+                                                 enabled ? "1" : "0", &result);
+    if (!status.isOk() || result < 0) {
+        LOG(WARNING) << "Failed to set double tap to wake, status=" << status.getDescription()
+                     << ", result=" << result;
+        return false;
+    }
+    return true;
 }
 
-}  // namespace pixel 
-}  // namespace impl
-}  // namespace power
-}  // namespace hardware
-}  // namespace google
-}  // namespace aidl
+}  // namespace aidl::google::hardware::power::impl::pixel

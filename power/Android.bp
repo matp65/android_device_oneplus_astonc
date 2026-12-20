@@ -1,12 +1,12 @@
 cc_library_static {
     name: "libperfmgr-ext-astonc",
+    defaults: ["android.hardware.power-ndk_shared"],
     vendor: true,
-    srcs: [
-        "power-mode.cpp",
-    ],
+    srcs: ["power-mode.cpp"],
+    header_libs: ["vendor.oplus.hardware.touch-headers"],
     shared_libs: [
-        "android.hardware.power-V7-ndk",
         "libbase",
+        "libbinder_ndk",
     ],
     whole_static_libs: ["vendor.oplus.hardware.touch-V2-ndk"],
 }

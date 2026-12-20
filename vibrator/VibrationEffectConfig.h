@@ -153,48 +153,48 @@ static const struct effect_stream effects[] = {
     {
         /* CLICK */
         .effect_id = 0,
-        .data = effect_2,
         .length = ARRAY_SIZE(effect_2),
         .play_rate_hz = 24000,
+        .data = effect_2,
     },
 
     {
         /* DOUBLE_CLICK */
         .effect_id = 1,
-        .data = effect_1,
         .length = ARRAY_SIZE(effect_1),
         .play_rate_hz = 24000,
+        .data = effect_1,
     },
 
     {
         /* TICK */
         .effect_id = 2,
-        .data = effect_2,
         .length = ARRAY_SIZE(effect_2),
         .play_rate_hz = 24000,
+        .data = effect_2,
     },
 
     {
         /* THUD */
         .effect_id = 3,
-        .data = effect_3,
         .length = ARRAY_SIZE(effect_3),
         .play_rate_hz = 24000,
+        .data = effect_3,
     },
 
     {
         /* POP */
         .effect_id = 4,
-        .data = effect_4,
         .length = ARRAY_SIZE(effect_4),
         .play_rate_hz = 24000,
+        .data = effect_4,
     },
 
     {
         /* HEAVY_CLICK */
         .effect_id = 5,
-        .data = effect_3,
         .length = ARRAY_SIZE(effect_3),
         .play_rate_hz = 24000,
+        .data = effect_3,
     },
 };
