@@ -38,6 +38,7 @@ PRODUCT_PACKAGES += \
     android.hardware.ir-service.oplus
 
 # Fingerprint
+TARGET_HAS_UDFPS := true
 $(call soong_config_set,surfaceflinger,udfps_lib,//hardware/oplus:libudfps_extension.oplus)
 $(call soong_config_set_bool,qtidisplay,oplus_udfps,true)
 
@@ -50,7 +51,6 @@ $(call inherit-product, packages/apps/OplusParts/oplusparts.mk)
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay-custom \
     $(LOCAL_PATH)/overlay-lineage
 
 PRODUCT_PACKAGES += \
