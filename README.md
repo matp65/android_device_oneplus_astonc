@@ -15,3 +15,15 @@ cd "$HOME/12r-manifests"
 The launcher syncs the selected device and shared dependencies into `$HOME/android/cnb-astonc`, runs source checks and builds `lineage_astonc-cp2a-userdebug` with `m evolution`. After a successful sync, use `./build.sh astonc --build-only` for incremental builds.
 
 See the [build guide](https://github.com/matp65/android_local_manifests/tree/cnb) for host setup, custom checkout paths, pinned revisions and test status. Use a separate source directory for each device. The other model requires its own firmware and vendor files.
+
+## OplusParts on Evolution X cnb
+
+The [pinned OplusParts revision](evolution.dependencies) uses `lineageos.health.HealthInterface` and links `org.lineageos.platform.internal` for bypass charging. CNB selects this project through the manifest kit's `projects.json`. Roomservice skips paths already in a manifest. If an existing checkout still pins the old OplusParts revision, use a fresh `--top` directory with the updated kit.
+
+To check the module before a full build, run these commands from the synced Android source root.
+
+~~~bash
+source build/envsetup.sh
+lunch lineage_astonc-cp2a-userdebug
+m OplusParts
+~~~
