@@ -6,10 +6,9 @@
     "remote": "github-non-los"
   },
   {
-    "repository": "IkSujal/android_packages_apps_OplusParts",
+    "repository": "matp65/android_packages_apps_OplusParts",
     "target_path": "packages/apps/OplusParts",
-    "branch": "seventeen",
-    "revision": "a54f31a504900aaa3fad044f6ba74823cb4ef6fd",
+    "branch": "cnb",
     "remote": "github-non-los"
   },
   {
