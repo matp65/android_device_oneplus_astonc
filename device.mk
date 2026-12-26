@@ -24,8 +24,16 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946607878435459.xml
 
 PRODUCT_SYSTEM_PROPERTIES += \
-    sys.brightness.disable_gamma_conversion=true \
+    sys.brightness.disable_gamma_conversion=true
+
+# OTA
+ifeq ($(WITH_GMS),false)
+PRODUCT_SYSTEM_PROPERTIES += \
+    evolution.updater.uri=https://api.nyanyanya.org/evox-update/builds/astonc-vanilla.json
+else
+PRODUCT_SYSTEM_PROPERTIES += \
     evolution.updater.uri=https://api.nyanyanya.org/evox-update/builds/astonc.json
+endif
 
 $(call soong_config_set,qtidisplay,pxlw_vendor_namespace,vendor/oneplus/astonc)
 $(call soong_config_set_bool,surfaceflinger,supports_oplus_adfr,true)
