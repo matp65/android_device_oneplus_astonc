@@ -391,10 +391,10 @@
          @see https://www.w3.org/TR/SVG/paths.html#PathData
          -->
     <string translatable="false" name="config_mainBuiltInDisplayCutout">
-         M 0,76
-         M -35,76
-         A 35,35 0 1,0 35,76
-         A 35,35 0 1,0 -35,76
+         M 0,79
+         M -35,79
+         A 35,35 0 1,0 35,79
+         A 35,35 0 1,0 -35,79
          Z
     </string>
 
