@@ -2,13 +2,13 @@
   {
     "repository": "matp65/android_device_oneplus_sm8550-common",
     "target_path": "device/oneplus/sm8550-common",
-    "branch": "cnb",
+    "branch": "cnb-q2",
     "remote": "github-non-los"
   },
   {
     "repository": "matp65/android_packages_apps_OplusParts",
     "target_path": "packages/apps/OplusParts",
-    "branch": "cnb",
+    "branch": "cnb-q2",
     "remote": "github-non-los"
   },
   {
