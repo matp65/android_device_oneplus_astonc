@@ -44,7 +44,7 @@ m -j8 evolution
 
 Find the ZIP in `out/target/product/astonc/`. For later builds, run `repo sync -c -j8` to update the configured branches, then repeat the last three commands. Roomservice skips projects already registered in a manifest. Old XML entries pinned to a SHA keep that revision.
 
-The device's `vendorsetup.sh` loads a wrapper for `m`. It applies the SystemUI and SurfaceFlinger patches from `device/oneplus/sm8550-common/patches` for the build and removes only its own edits afterward. Run `type m` after sourcing envsetup to confirm the function was loaded.
+The device's `vendorsetup.sh` loads a wrapper for `m`. It temporarily applies the SurfaceFlinger ADFR patch from `device/oneplus/sm8550-common/patches` when needed. Sync `frameworks/base` to include the [upstream SystemUI charging changes](https://github.com/Evolution-X/frameworks_base/pull/140). Run `type m` after sourcing envsetup to confirm the function was loaded.
 
 ### Optional build kit
 
