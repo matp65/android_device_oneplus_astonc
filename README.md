@@ -23,7 +23,7 @@ Check that all three commands returned a commit before starting the download. Fr
 ~~~bash
 mkdir -p "$HOME/android/synkaeon-q2-manual-astonc"
 cd "$HOME/android/synkaeon-q2-manual-astonc"
-repo init -u https://github.com/Synkaeon/manifest -b cnb --git-lfs
+repo init -u https://github.com/Synkaeon/manifest -b cnb --git-lfs --depth=1
 mkdir -p .repo/local_manifests
 cat > .repo/local_manifests/astonc.xml <<'XML'
 <manifest>
@@ -46,7 +46,7 @@ Synkaeon [`cnb`](https://github.com/Synkaeon/manifest/tree/cnb) includes [Surfac
 Run these commands outside the Android checkout to build pinned revisions.
 
 ~~~bash
-git clone -b synkaeon-q2 https://github.com/matp65/android_local_manifests.git "$HOME/12r-manifests-synkaeon-q2"
+git clone --depth=1 -b synkaeon-q2 https://github.com/matp65/android_local_manifests.git "$HOME/12r-manifests-synkaeon-q2"
 cd "$HOME/12r-manifests-synkaeon-q2"
 ./build.sh astonc
 ~~~
