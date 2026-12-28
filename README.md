@@ -37,13 +37,13 @@ lunch lineage_astonc-cp4a-userdebug
 m -j8 synk
 ~~~
 
-Find the ZIP in `out/target/product/astonc/`. For later builds, run `repo sync -c -j8` to update the configured branches, then repeat the last three commands. Roomservice skips projects already registered in a manifest. Old XML entries pinned to a SHA keep that revision.
+Find the ZIP in `out/target/product/astonc/`. For later builds, run `repo sync -c -j8` to update the configured branches, then repeat the last three commands. Roomservice skips projects already registered in a manifest.
 
 Synkaeon [`cnb`](https://github.com/Synkaeon/manifest/tree/cnb) includes [SurfaceFlinger ADFR support](https://github.com/Synkaeon/frameworks_native/blob/cnb/services/surfaceflinger/Android.bp) and [SystemUI charging support](https://github.com/Synkaeon/frameworks_base/blob/cnb/packages/SystemUI/res/values/synkaeon_config.xml). Build directly with `m`.
 
 ### Optional build kit
 
-Run these commands outside the Android checkout to build pinned revisions.
+Run these commands outside the Android checkout. Each sync follows the configured branches.
 
 ~~~bash
 git clone --depth=1 -b synkaeon-q2 https://github.com/matp65/android_local_manifests.git "$HOME/12r-manifests-synkaeon-q2"
