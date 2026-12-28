@@ -12,15 +12,15 @@
     "remote": "github-non-los"
   },
   {
-    "repository": "playground0230/proprietary_vendor_oplus_camera",
+    "repository": "pixelos-17/proprietary_vendor_oplus_camera",
     "target_path": "vendor/oplus/camera",
-    "branch": "seventeen",
+    "branch": "seventeen-qpr2",
     "remote": "gitlab"
   },
   {
-    "repository": "NoPrincessHere/proprietary_vendor_oneplus_astonc",
+    "repository": "pixelos-17/proprietary_vendor_oneplus_astonc",
     "target_path": "vendor/oneplus/astonc",
-    "branch": "seventeen",
+    "branch": "seventeen-qpr2",
     "remote": "gitlab"
   }
 ]

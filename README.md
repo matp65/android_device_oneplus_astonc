@@ -1,6 +1,6 @@
 # Synkaeon for OnePlus Ace 3 (astonc)
 
-This `synkaeon-q2` device tree targets OP5CF9L1, project 23801. It is based on [OnePlus12R-development seventeen](https://github.com/OnePlus12R-development/android_device_oneplus_astonc/tree/seventeen).
+This `synkaeon-q2` device tree targets OP5CF9L1, project 23801. It is based on [PixelOS-Devices seventeen-qpr2](https://github.com/PixelOS-Devices/android_device_oneplus_astonc/tree/seventeen-qpr2).
 
 ## Start a build
 
