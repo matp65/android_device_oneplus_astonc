@@ -26,17 +26,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_SYSTEM_PROPERTIES += \
     sys.brightness.disable_gamma_conversion=true
 
-# OTA
-ifeq ($(WITH_GMS),false)
-PRODUCT_SYSTEM_PROPERTIES += \
-    evolution.updater.uri=https://api.nyanyanya.org/evox-update/builds/astonc-vanilla.json
-else
-PRODUCT_SYSTEM_PROPERTIES += \
-    evolution.updater.uri=https://api.nyanyanya.org/evox-update/builds/astonc.json
-endif
-
 $(call soong_config_set,qtidisplay,pxlw_vendor_namespace,vendor/oneplus/astonc)
-$(call soong_config_set_bool,surfaceflinger,supports_oplus_adfr,true)
 $(call soong_config_set_bool,qtidisplay,pxlw_hw_iris7,true)
 
 # IR
