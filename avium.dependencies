@@ -2,14 +2,14 @@
   {
     "repository": "matp65/android_device_oneplus_sm8550-common",
     "target_path": "device/oneplus/sm8550-common",
-    "branch": "cnb-q2",
-    "remote": "github-non-los"
+    "branch": "AviumUI-17.2",
+    "remote": "github"
   },
   {
-    "repository": "matp65/android_packages_apps_OplusParts",
+    "repository": "IkSujal/android_packages_apps_OplusParts",
     "target_path": "packages/apps/OplusParts",
-    "branch": "cnb-q2",
-    "remote": "github-non-los"
+    "branch": "seventeen",
+    "remote": "github"
   },
   {
     "repository": "playground0230/proprietary_vendor_oplus_camera",
