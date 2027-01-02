@@ -11,6 +11,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/oneplus/astonc/device.mk)
 
 # Synkaeon
+SYNK_BUILD_TYPE := Official
+
 # The QTI vendor stack supplies WfdCommon on the boot class path.
 TARGET_PROVIDES_WFD := true
 PRODUCT_SYSTEM_EXT_PROPERTIES += persist.debug.wfd.enable=1
